@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кейс-задача №5 — Дневник путешествий</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1>🌍 TravelDiary</h1>
+  <div id="userBox" class="userBox"></div>
+</header>
+
+<!-- ЭКРАН АВТОРИЗАЦИИ -->
+<section id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="login">Вход</button>
+      <button class="tab-btn" data-tab="register">Регистрация</button>
+    </div>
+
+    <form id="loginForm" class="auth-form">
+      <input type="text" id="loginUsername" placeholder="Имя пользователя" required>
+      <input type="password" id="loginPassword" placeholder="Пароль" required>
+      <button type="submit">Войти</button>
+      <p class="error" id="loginError"></p>
+    </form>
+
+    <form id="registerForm" class="auth-form hidden">
+      <input type="text" id="registerUsername" placeholder="Имя пользователя" required>
+      <input type="password" id="registerPassword" placeholder="Пароль" required>
+      <button type="submit">Зарегистрироваться</button>
+      <p class="error" id="registerError"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
+<main id="appScreen" class="app-screen hidden">
+  <nav class="nav">
+    <button class="nav-btn active" data-view="all">Все путешествия</button>
+    <button class="nav-btn" data-view="mine">Мои путешествия</button>
+    <button class="nav-btn" data-view="write">Добавить путешествие</button>
+  </nav>
+
+  <section id="view-all" class="view">
+    <h2>Путешествия всех пользователей</h2>
+    <div class="trips" id="allTrips"></div>
+  </section>
+
+  <section id="view-mine" class="view hidden">
+    <h2>Мои путешествия</h2>
+    <div class="trips" id="myTrips"></div>
+  </section>
+
+  <section id="view-write" class="view hidden">
+    <h2 id="writeHeading">Новая запись о путешествии</h2>
+    <form id="tripForm" class="trip-form">
+      <input type="hidden" id="editTripId">
+
+      <input type="text" id="tripTitle" placeholder="Название путешествия" required>
+      <textarea id="tripDescription" rows="4" placeholder="Расскажите о поездке..." required></textarea>
+
+      <div class="form-row">
+        <input type="text" id="tripCountry" placeholder="Страна" required>
+        <input type="text" id="tripCity" placeholder="Город" required>
+      </div>
+
+      <div class="form-row">
+        <input type="number" id="tripCost" placeholder="Бюджет поездки" required>
+        <select id="tripCurrency">
+          <option value="₽">₽ RUB</option>
+          <option value="$">$ USD</option>
+          <option value="€">€ EUR</option>
+        </select>
+      </div>
+
+      <textarea id="tripPlaces" rows="3" placeholder="Места для посещения (через запятую): например, Красная площадь, Третьяковская галерея"></textarea>
+
+      <div class="form-row">
+        <label>Оценка безопасности:
+          <select id="tripSafety">
+            <option value="5">5 — очень безопасно</option>
+            <option value="4">4</option>
+            <option value="3">3</option>
+            <option value="2">2</option>
+            <option value="1">1 — небезопасно</option>
+          </select>
+        </label>
+        <label>Оценка удобства:
+          <select id="tripComfort">
+            <option value="5">5 — очень удобно</option>
+            <option value="4">4</option>
+            <option value="3">3</option>
+            <option value="2">2</option>
+            <option value="1">1 — неудобно</option>
+          </select>
+        </label>
+      </div>
+
+      <input type="url" id="tripImage" placeholder="Ссылка на фото (необязательно)">
+
+      <button type="submit">Сохранить</button>
+    </form>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
